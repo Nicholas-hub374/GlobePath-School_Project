@@ -1,0 +1,123 @@
+﻿.links {
+    display: flex;
+    justify-content: space-between;
+}
+.link{
+    list-style-type: none;
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px;
+    font-size: 20px;
+}
+.link a {
+    color: white;
+    text-decoration: none;
+}
+.logo {
+    width: 400px;
+    background-size: cover;
+    background-position: center;
+}
+.Header__Warp {
+    width: 1900px;
+    height: 200px;
+    background-color: black;
+    display: flex;
+    justify-content: space-between;
+}
+.welcome {
+    width: 900px;
+    height: 100px;
+}
+.join{
+    color:royalblue;
+    font-weight: bold;
+    font-size: 35px;
+    text-align: center;
+}
+.head {
+    padding-top: 10px;
+    color: deepskyblue;
+    font-size: 50px;
+    text-align: center;
+}
+
+.link a:hover{
+    color:white;
+    font-size: 25px;
+}
+.footer__warp {
+    display: flex;
+    justify-content: space-between;
+}
+.link__footer {
+    list-style-type: none;
+    font-size: 20px;
+    padding-right: 50px;
+    margin: 10px;
+}
+.link__footer a {
+    color: white;
+    text-decoration: none;
+}
+.information {
+    display: flex;
+    justify-content: space-between;
+}
+.links__footer {
+    margin-left: 250px;
+    color: deepskyblue;
+}
+.media {
+    display: flex;
+}
+h1 {
+    color: deepskyblue;
+}
+.social__media {
+    padding-right: 250px;
+}
+.rights {
+    color: deepskyblue;
+}
+.footer {
+    background-color: black;
+    height: 300px;
+    text-align: center;
+}
+.links__footer a:hover {
+    color: white;
+    font-size: 25px;
+}
+.instagram{
+    width: 30px;
+}
+.facebook {
+    width: 30px;
+}
+.twitter {
+    width: 30px;
+}
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+}
+.services__wrap{
+    display: flex;
+
+}

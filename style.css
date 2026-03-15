@@ -1,23 +1,13 @@
-﻿.links {
-    display: flex;
-    justify-content: space-between;
+﻿/* --------------------------------------------------
+   the middle section of the page
+   - flex: 1 makes it grow and fill all leftover 
+     space between the header and footer
+   -------------------------------------------------- */
+main {
+    flex: 1;
 }
-.link{
-    list-style-type: none;
-    display: flex;
-    justify-content: flex-end;
-    padding: 10px;
-    font-size: 20px;
-}
-.link a {
-    color: white;
-    text-decoration: none;
-}
-.logo {
-    width: 400px;
-    background-size: cover;
-    background-position: center;
-}
+
+/*header*/
 .Header__Warp {
     width: 1900px;
     height: 200px;
@@ -25,16 +15,18 @@
     display: flex;
     justify-content: space-between;
 }
+
+.logo {
+    width: 400px;
+    background-size: cover;
+    background-position: center;
+}
+
 .welcome {
     width: 900px;
     height: 100px;
 }
-.join{
-    color:royalblue;
-    font-weight: bold;
-    font-size: 35px;
-    text-align: center;
-}
+
 .head {
     padding-top: 10px;
     color: deepskyblue;
@@ -42,385 +34,593 @@
     text-align: center;
 }
 
-.link a:hover{
-    color: deepskyblue;
+.join {
+    color: royalblue;
+    font-weight: bold;
+    font-size: 35px;
+    text-align: center;
 }
-.footer__warp {
+
+.links {
     display: flex;
     justify-content: space-between;
 }
-.link__footer {
+
+.link {
     list-style-type: none;
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px;
     font-size: 20px;
-    padding-right: 50px;
-    margin: 10px;
 }
-.link__footer a {
+
+.link a {
     color: white;
     text-decoration: none;
 }
-.information {
+
+.link a:hover {
+    color: deepskyblue;
+}
+
+/*profiles*/
+/* --------------------------------------------------
+   The outer wrapper of the whole cards section
+   - background creates a subtle gradient from 
+     white at top to light gray at the bottom
+   -------------------------------------------------- */
+.profiles {
     display: flex;
-    justify-content: space-between;
+    align-content: center;
+    padding: 80px 0;
+    background: linear-gradient(to bottom, #ffffff, #f8fafc);
 }
-.links__footer {
-    margin-left: 250px;
-    color: deepskyblue;
-}
-.media {
+
+.container {
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
     display: flex;
+    justify-content: center;
 }
-h1 {
-    color: deepskyblue;
+/* --------------------------------------------------
+   The light rounded box that holds all 3 cards
+   - backdrop-filter: blur(10px) creates a frosted 
+     glass effect behind the box
+   - box-shadow adds a soft shadow underneath
+   -------------------------------------------------- */
+.profiles__wrap {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 60px 40px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
 }
-.social__media {
-    padding-right: 250px;
+
+/* --------------------------------------------------
+   The 3 individual destination cards
+   - overflow: hidden clips the image so it doesn't 
+     spill outside the rounded corners
+   - transition: animates changes smoothly (0.4s)
+   - box-shadow adds a shadow around each card
+   - border: adds purple outline
+   -------------------------------------------------- */
+.card__hotel,
+.card__atractions,
+.card__flights {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #ffffff;
+    width: 380px;
+    min-height: 480px;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.1);
 }
-.rights {
-    color: deepskyblue;
+    /* --------------------------------------------------
+   what happens when you hover a card
+   - translateY(-15px) lifts the card 15px upward
+   - scale(1.02) makes it slightly bigger
+   - box-shadow gets bigger and more glowing purple
+   - border-color becomes more visible purple
+   -------------------------------------------------- */
+.card__hotel:hover,
+.card__atractions:hover,
+.card__flights:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(99, 102, 241, 0.25);
+    border-color: rgba(99, 102, 241, 0.3);
 }
+/* --------------------------------------------------
+   The div that wraps around each card's image
+   - overflow: hidden stops the image zooming outside
+   - position: relative lets us place the ::after 
+     dark overlay on top of it
+   -------------------------------------------------- */
+.card-image-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+/* --------------------------------------------------
+   A fake invisible dark overlay that appears on 
+   top of the image when the card is hovered
+   - content: '' is needed to create the fake element
+   - position: absolute stretches it over the image
+   - background: gradient from transparent to dark
+   - opacity: 0 means it's invisible by default
+   - transition: makes it fade in smoothly
+   -------------------------------------------------- */
+.card-image-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+/* --------------------------------------------------
+   When a card is hovered, reveal the dark overlay
+   - opacity: 1 makes the overlay visible
+   -------------------------------------------------- */
+.card__hotel:hover .card-image-container::after,
+.card__atractions:hover .card-image-container::after,
+.card__flights:hover .card-image-container::after {
+    opacity: 1;
+}
+/* --------------------------------------------------
+   The photo at the top of each card
+   - object-fit: cover crops the image to fill the 
+     box without stretching it
+   - transition: prepares it for the zoom animation
+   -------------------------------------------------- */
+.avatarImg__hotel,
+.avatarImg__atractions,
+.avatarImg__flights {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+/* --------------------------------------------------
+   Zoom in the image when its card is hovered
+   - scale(1.1) makes the image 10% bigger
+   -------------------------------------------------- */
+.card__hotel:hover .avatarImg__hotel,
+.card__atractions:hover .avatarImg__atractions,
+.card__flights:hover .avatarImg__flights {
+    transform: scale(1.1);
+}
+
+.avatarName__hotel,
+.avatarName__atractions,
+.avatarName__flights {
+    padding: 20px 20px 10px;
+    width: 100%;
+}
+
+.name__hotel,
+.name__atractions,
+.name__flights {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b; /*Dark navy*/
+    text-align: center;
+    margin: 0;
+}
+/* --------------------------------------------------
+   Wrapper div around the description paragraph
+   - flex: 1 makes this section grow to fill leftover 
+     space, pushing the info bar to the bottom
+   -------------------------------------------------- */
+.avatarDes__hotel,
+.avatarDes__atractions,
+.avatarDes__flights {
+    padding: 0 20px 20px;
+    flex: 1;
+}
+/* --------------------------------------------------
+   The description text below the card title
+   - line-height: 1.6 adds spacing between text lines
+     making it easier to read
+   -------------------------------------------------- */
+.des__hotel,
+.des__atractions,
+.des__flights {
+    text-align: center;
+    color: #64748b; /*Gray*/
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.info__hotel,
+.info__atractions,
+.info__flights {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding: 20px;
+    width: 100%;
+    justify-content: center;
+    border-top: 1px solid #f1f5f9;
+    background: #f8fafc; /*Light gray*/
+}
+
+.views__hotel,
+.views__atractions,
+.views__flights {
+    font-weight: 600;
+    color: #64748b; /*Gray*/
+    font-size: 14px;
+}
+
+/* --------------------------------------------------
+   The heart icon image inside the like button
+   - transition: prepares it for the animation
+   -------------------------------------------------- */
+.avatarLike__hotel,
+.avatarLike__atractions,
+.avatarLike__flights {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+/* --------------------------------------------------
+   <button class="section1__btn">
+   The button that wraps each heart icon
+   - background: transparent makes it see-through
+   - transition: animates the background color change
+   -------------------------------------------------- */
+.section1__btn {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+/* --------------------------------------------------
+   When you hover the heart button
+   - adds a faint pink circular background
+   -------------------------------------------------- */
+.section1__btn:hover {
+    background: rgba(236, 72, 153, 0.1);
+}
+/* --------------------------------------------------
+   When the button is hovered, trigger the heart 
+   animation on the icon inside it
+   - animation: heartPulse plays the bounce animation
+   - filter: drop-shadow adds a pink glow around the icon
+   -------------------------------------------------- */
+.section1__btn:hover .avatarLike__hotel,
+.section1__btn:hover .avatarLike__atractions,
+.section1__btn:hover .avatarLike__flights {
+    animation: heartPulse 0.6s ease;
+    filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.6));
+}
+/* --------------------------------------------------
+   Defines the heart bouncing animation
+   - The heart scales up and down several times 
+     to look like it's beating/pulsing
+   -------------------------------------------------- */
+@keyframes heartPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.3);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    75% {
+        transform: scale(1.25);
+    }
+}
+
+/* --------------------------------------------------
+   The "Info" link button inside each card's info bar
+   - transition: animates color/movement changes
+   -------------------------------------------------- */
+.section1__links {
+    text-decoration: none;
+    color: #6366f1;
+    font-weight: 600;
+    font-size: 15px;
+    position: relative;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    background: rgba(99, 102, 241, 0.1); /*Purple*/
+}
+/* --------------------------------------------------
+   When you hover over the "Info" link
+   - translateX(3px) slides it slightly to the right
+   - box-shadow adds a purple glow underneath
+   -------------------------------------------------- */
+.section1__links:hover {
+    background: #6366f1; /*Purple*/
+    color: white;
+    transform: translateX(3px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+/*services*/
+/* --------------------------------------------------
+   The outer wrapper of the services section
+   - background gradient goes from light gray to white
+   -------------------------------------------------- */
+.services {
+    padding: 80px 0;
+    background: linear-gradient(to bottom, #f8fafc, #ffffff);
+}
+
+.services__wrap {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: center;
+}
+/* --------------------------------------------------
+   - background + -webkit-background-clip creates a 
+     purple-to-pink gradient inside the text letters
+   - -webkit-text-fill-color: transparent makes the 
+     normal text color invisible so you see the gradient
+   -------------------------------------------------- */
+.services__description {
+    margin-bottom: 10px;
+    font-size: 48px;
+    font-weight: 800;
+    color: #1e293b;
+    text-align: center;
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.services__description1 {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 50px;
+    color: #64748b; /*Light gray*/
+    text-align: center;
+}
+/* --------------------------------------------------
+   The container that holds all the service cards
+   - grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))
+     automatically makes 3 columns, each at least 320px wide
+     and they stretch equally to fill the row
+   - backdrop-filter: blur(10px) frosted glass effect
+   -------------------------------------------------- */
+.servicesCards__wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    width: 100%;
+    padding: 50px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+/* --------------------------------------------------
+   The icon image at the top of each service card
+   - transition with cubic-bezier creates a springy 
+     bounce effect when animating
+   - filter: drop-shadow adds a soft shadow under the icon
+   -------------------------------------------------- */
+.services__image {
+    width: 80px;
+    height: 80px;
+    margin: 20px auto;
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+/* --------------------------------------------------
+   Each individual service card 
+   -------------------------------------------------- */
+.services__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #ffffff;
+    min-height: 320px;
+    border-radius: 20px;
+    padding: 30px 20px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid transparent;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+/* --------------------------------------------------
+   What happens when you hover a service card
+   - translateY(-10px) lifts the card upward
+   - scale(1.03) makes it very slightly bigger
+   - box-shadow gets bigger with a purple glow
+   - border-color reveals the purple border
+   -------------------------------------------------- */
+.services__item:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 40px rgba(99, 102, 241, 0.2);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+/* --------------------------------------------------
+   When a service card is hovered, animate its icon
+   - scale(1.2) makes the icon 20% bigger
+   - rotate(5deg) tilts it slightly for a playful effect
+   -------------------------------------------------- */
+.services__item:hover .services__image {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.servicesCard__title {
+    font-size: 24px;
+    text-align: center;
+    font-weight: 700;
+    margin: 15px 0;
+    color: #1e293b; /*Dark navy*/
+}
+/* --------------------------------------------------
+   The descriptive text in the services cards
+   - transition: color prepares it to change on hover
+   -------------------------------------------------- */
+.services__item a {
+    font-size: 15px;
+    text-align: center;
+    margin: 10px 0 20px;
+    text-decoration: none;
+    color: #64748b; /*Gray*/
+    line-height: 1.6;
+    transition: color 0.3s ease;
+}
+/* --------------------------------------------------
+   When the service card is hovered, change link color
+   to purple
+   -------------------------------------------------- */
+.services__item:hover a {
+    color: #6366f1; /*Purple*/
+}
+
+.ViewsAndLike {
+    display: flex;
+    font-weight: 600;
+    gap: 15px;
+    align-items: center;
+    color: #64748b;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+.ViewsAndLike button {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+/* --------------------------------------------------
+   When the like button is hovered
+   - scale(1.4) makes it 40% bigger
+   - plays the heartPulse bounce animation
+   -------------------------------------------------- */
+.ViewsAndLike button:hover {
+    transform: scale(1.4);
+    animation: heartPulse 0.6s ease;
+}
+
+/*footer*/
 .footer {
     background-color: black;
     height: 300px;
     text-align: center;
 }
-.links__footer {
-    color: white;
+
+.footer__warp {
+    display: flex;
+    justify-content: space-between;
 }
-.links__footer a:hover {
+
+.information {
+    display: flex;
+    justify-content: space-between;
+}
+
+.social__media {
+    padding-right: 250px;
+}
+
+h1 {
     color: deepskyblue;
 }
-.instagram {
-    width: 30px;
-    height: 30px;
-    object-fit: contain;
-    transition: transform 0.4s ease, filter 0.4s ease;
+
+.media {
+    display: flex;
 }
-.facebook {
-    width: 30px;
-    height: 30px;
-    object-fit: contain;
-    transition: transform 0.4s ease, filter 0.4s ease;
+
+.logo__instagram,
+.logo__facebook,
+.logo__twitter {
+    display: flex;
+    align-items: center;
 }
+/* --------------------------------------------------
+   The social media icon images in the footer
+   - object-fit: contain fits image inside without cropping
+   - transition prepares them for the hover animation
+   -------------------------------------------------- */
+.instagram,
+.facebook,
 .twitter {
     width: 30px;
     height: 30px;
     object-fit: contain;
     transition: transform 0.4s ease, filter 0.4s ease;
 }
+/* --------------------------------------------------
+   When hovering over any social media div, 
+   animate its icon image
+   - scale(1.4) makes it 40% bigger
+   - rotate(-15deg) tilts it counterclockwise
+   - drop-shadow adds a dark glow/shadow around it
+   -------------------------------------------------- */
 .media div:hover img {
     transform: scale(1.4) rotate(-15deg);
     filter: drop-shadow(0 0 8px rgba(0,0,0,0.5));
 }
-html, body {
-    height: 100%;
-    margin: 0;
+
+.media a {
+    color: white;
+}
+/* --------------------------------------------------
+                Contact us, Our policy
+   margin-left pushes it away from social icons
+   -------------------------------------------------- */
+.links__footer {
+    margin-left: 250px;
+    color: deepskyblue;
 }
 
-body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+.links__footer a:hover {
+    color: deepskyblue;
 }
-
-main {
-    flex: 1;
-}
-
-footer {
-    padding: 20px;
-    text-align: center;
-}
-.services__wrap{
-    display: flex;
-
-}
-
-/*Task 2*/
-/*The cover*/
-.profiles{
-    display: flex;
-    align-content:center;
-}
-.container {
-    width: 90%;
-    max-width: 1500px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    padding-right: 200px;
-    padding-top: 100px;
-}
-.profiles__wrap {
-    display: flex;
-    gap: 100px;
-    background-color: lightgray;
-    padding: 100px;
-    border-radius: 30px;
-}
-/*Hotel card*/
-.card__hotel {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: burlywood;
-    width: 450px;
-    height: 450px;
-    border-radius: 15px;
-    border-radius: 15px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.card__hotel:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-}
-.info__hotel{
-    display: flex;
-    gap: 25px;
-}
-.avatarLike__hotel {
-    width: 20px;
-    font-size: 40px;
-    color: #e63946;
-    cursor: pointer;
-    display: inline-block;
-    transition: transform 0.3s ease, filter 0.3s ease;
-}
-.avatarLike__hotel:hover {
-    animation: heartbeat 0.9s infinite;
-    filter: drop-shadow(0 0 10px rgba(230, 57, 70, 0.7));
-}
-@keyframes heartbeat {
-    0%   { transform: scale(1); }
-    20%  { transform: scale(1.2); }
-    40%  { transform: scale(1); }
-    60%  { transform: scale(1.25); }
-    80%  { transform: scale(1); }
-    100% { transform: scale(1); }
-}
-.avatarImg__hotel{
-    width: 450px;
-}
-.name__hotel{
-    font-size: 25px;
-    font-weight: bold;
-}
-/*Atractions card*/
-.card__atractions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: burlywood;
-    width: 450px;
-    height: 450px;
-    border-radius: 15px;
-    border-radius: 15px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.card__atractions:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-}
-.info__atractions {
-    display: flex;
-    gap: 25px;
-}
-.avatarLike__atractions {
-    width: 20px;
-    font-size: 40px;
-    color: #e63946;
-    cursor: pointer;
-    display: inline-block;
-    transition: transform 0.3s ease, filter 0.3s ease;
-}
-.avatarLike__atractions:hover {
-    animation: heartbeat 0.9s infinite;
-    filter: drop-shadow(0 0 10px rgba(230, 57, 70, 0.7));
-}
-@keyframes heartbeat {
-    0%   { transform: scale(1); }
-    20%  { transform: scale(1.2); }
-    40%  { transform: scale(1); }
-    60%  { transform: scale(1.25); }
-    80%  { transform: scale(1); }
-    100% { transform: scale(1); }
-}
-.avatarImg__atractions {
-    width: 450px;
-    height: 250px;
-}
-.name__atractions {
-    font-size: 25px;
-    font-weight: bold;
-}
-.des__atractions{
-    text-align: center;
-}
-.views__atractions {
-    font-weight: bold;
-}
-.views__hotel {
-    font-weight: bold;
-}
-/*Flights card*/
-.card__flights {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: burlywood;
-    width: 450px;
-    height: 450px;
-    border-radius: 15px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.card__flights:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-}
-.info__flights {
-    display: flex;
-    gap: 25px;
-}
-.avatarLike__flights {
-    width: 20px;
-    font-size: 40px;
-    color: #e63946;
-    cursor: pointer;
-    display: inline-block;
-    transition: transform 0.3s ease, filter 0.3s ease;
-}
-.avatarLike__flights:hover {
-    animation: heartbeat 0.9s infinite;
-    filter: drop-shadow(0 0 10px rgba(230, 57, 70, 0.7));
-}
-@keyframes heartbeat {
-    0%   { transform: scale(1); }
-    20%  { transform: scale(1.2); }
-    40%  { transform: scale(1); }
-    60%  { transform: scale(1.25); }
-    80%  { transform: scale(1); }
-    100% { transform: scale(1); }
-}
-.avatarImg__flights {
-    width: 450px;
-    height: 250px;
-}
-.name__flights {
-    font-size: 25px;
-    font-weight: bold;
-}
-.views__flights {
-    font-weight: bold;
-}
-/*Links*/
-.section1__links {
-    text-decoration: none;
-    color: black;
-    font-weight: bold;
-    position: relative;
-    color: black;
-    text-decoration: none;
-    transition: color 0.3s ease, transform 0.3s ease;
-}
-.section1__links:hover{
-    color : gray;
-    font-weight: bold;
-    color: gray;
-    transform: scale(1.1) translateY(-3px);
-}
-.section1__links::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    background: gray;
-    left: 0;
-    bottom: -2px;
-    transition: width 0.3s ease;
-}
-.section1__links:hover::after {
-    width: 100%;
-}
-.section1__btn {
-    background: transparent;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-}
-/*Task 3*/
-/*The cover*/
-.services__wrap {
-    display: flex;
-    flex-direction: column;
-    width: 90%;
-    max-width: 1500px;
-    margin: 0 auto;
-    align-items: center;
-    background-color: white;
-    padding-left: 200px;
-}
-.servicesCards__wrap {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    background-color: lightgray;
-    padding: 70px 250px;
-    border-radius: 30px;
-}
-.services__description {
-    margin-bottom: 10px;
-    font-size: 70px;
-    font-weight: bold;
-    color: gray;
-}
-.services__description1 {
-    font-size: 30px;
-    font-weight: bold;
-    margin-bottom: 10px;
-    color: gray;
-}
-/*Services cards*/
-.services__image {
-    width: 100px;
-    margin: 10px;
-}
-.services__item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: burlywood;
-    height: 300px;
-    border-radius: 15px;
-    width: calc(33.333% - 20px);
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
-}
-.services__item:hover{
-    transform: scale(1.05) translateY(-6px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-}
-.services__item a {
-    font-size: 15px;
-    text-align: center;
-    margin: 10px;
-    text-decoration: none;
-    color: black;
-}
-.servicesCard__title {
-    font-size: 25px;
-    text-align: center;
-    font-weight: bold;
-}
-.ViewsAndLike{
-    display: flex;
-    font-weight: bold;
-    gap: 10px;
-}
-.ViewsAndLike button {
-    background: none;
-    border: none;
+/* --------------------------------------------------
+            Links in the footer
+   Each item in the footer nav list
+   - list-style-type: none removes the bullet point
+   The clickable footer links (Contact, Policy)
+   - text-decoration: none removes underline
+   -------------------------------------------------- */
+.link__footer {
+    list-style-type: none;
     font-size: 20px;
-    transition: transform 0.3s ease;
+    padding-right: 50px;
+    margin: 10px;
 }
-.ViewsAndLike button:hover {
-    transform: scale(1.25);
+
+.link__footer a {
+    color: white;
+    text-decoration: none;
+}
+
+/* --------------------------------------------------
+    The copyright text at the very bottom of the footer
+   -------------------------------------------------- */
+.rights {
+    color: deepskyblue;
 }

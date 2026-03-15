@@ -4,8 +4,43 @@
 <head>
     <meta charset="utf-8" />
     <title></title>
+    <link rel="stylesheet" href="contact.css">
 </head>
 <body>
+    <header>
+        <div class="container">
+            <div class="Header__Warp">
+                <div> <img class="logo" src="img/logo.png" alt="Logo" /> </div>
+                    <div class="welcome">
+                        <h1 class="head"> Contact Us </h1>
+                        <p class="join"> Here you can report your problems </p>
+                    </div>
+                <div> <img class="logo" src="img/logo.png" alt="Logo" /> </div>
+            </div>
+        </div>   
+    </header>
 
+    <main>
+        <div class="container">
+            <form id="reportBug">
+                <input type="text" id="username" placeholder="UserName"><br><br>
+                <input type="email" id="email" placeholder="Email"><br><br>
+                <input type="tel" id="telephone" placeholder="Phone Number"><br><br>
+                <input type="number" id="age" placeholder="Your Age" min="0" max="120" step="1"><br><br>
+                <textarea id="bugReport" placeholder="Describe your problem" style="resize: none;"></textarea><br><br>
+                <button type="button" id="reportButton">Report</button>
+            </form>
+            <a href="index.html" class="backLink">Back to home page</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__warp">
+            <div> <img class="logo" src="img/logo.png" alt="Logo" /> </div>
+        </div>
+        <p class="rights"> all the rights are reserved for Nicholas Baskin                             ©2025 GlobePath</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>

@@ -56,4 +56,31 @@ form.addEventListener("click", function(e) {
     console.log(phoneNumber)
     console.log(age)
     console.log(bugReport)
+
+    fetch("http://localhost:3000/post", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ 
+            name: username, 
+            email: email, 
+            age: age, 
+            phonenumber: phoneNumber, 
+            message: bugReport 
+        })
+    })
+    .then(res => res.text())
+    .then(data => {
+        console.log(username)
+        console.log(email)
+        console.log(phoneNumber)
+        console.log(age)
+        console.log(bugReport)
+        alert("הנתונים נשלחו בהצלחה! תשובת השרת: " + data);
+    })
+    .catch(err => {
+        console.error("שגיאה בשליחה:", err);
+        alert("קרתה שגיאה בשליחת הנתונים לשרת.");
+    });
 })
